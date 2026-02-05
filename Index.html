@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chehak 💗 Kutta</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #ffd1dc, #fff0f5);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Comic Sans MS', 'Poppins', cursive;
+        overflow: hidden;
+    }
+
+    .card {
+        background: white;
+        padding: 25px;
+        border-radius: 30px;
+        text-align: center;
+        box-shadow: 0 20px 45px rgba(255, 182, 193, 0.7);
+        max-width: 360px;
+        animation: pop 0.6s ease;
+        z-index: 2;
+    }
+
+    @keyframes pop {
+        0% { transform: scale(0.8); }
+        100% { transform: scale(1); }
+    }
+
+    h1 {
+        color: #ff6f91;
+        font-size: 2rem;
+        margin-bottom: 5px;
+    }
+
+    p {
+        color: #ff8fab;
+        font-size: 1.1rem;
+        margin-bottom: 15px;
+    }
+
+    img {
+        width: 230px;
+        border-radius: 20px;
+        margin: 15px 0;
+    }
+
+    .buttons {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    button {
+        border: none;
+        padding: 12px 26px;
+        border-radius: 40px;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .yes {
+        background: #ff6f91;
+        color: white;
+    }
+
+    .yes:hover {
+        transform: scale(1.15);
+        background: #ff4d6d;
+    }
+
+    .no {
+        background: #ffe5ec;
+        color: #ff6f91;
+    }
+
+    .heart {
+        position: absolute;
+        bottom: -20px;
+        font-size: 22px;
+        animation: float 6s linear infinite;
+        opacity: 0.8;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(0); opacity: 1; }
+        100% { transform: translateY(-110vh); opacity: 0; }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+    <h1>Hey Chehak 💕</h1>
+    <p>Your kutta has a tiny question 👉👈</p>
+
+    <img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif">
+
+    <h1>Will you be my Valentine? 💖</h1>
+
+    <div class="buttons">
+        <button class="yes" onclick="yesClicked()">YES 🥰</button>
+        <button class="no">NO 🙈</button>
+    </div>
+</div>
+
+<script>
+    function yesClicked() {
+        document.getElementById("card").innerHTML = `
+            <h1>YAYYYY 💗🥹</h1>
+            <p>Chehak said YES!!</p>
+            <img src="https://media.giphy.com/media/l4FGuhL4U2WyjdkaY/giphy.gif">
+            <h1>Your kutta is the happiest 💞🐶</h1>
+            <p>Kawaii forever ✨</p>
+        `;
+    }
+
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+    }
+
+    setInterval(createHeart, 450);
+</script>
+
+</body>
+</html>
